@@ -1,1 +1,23 @@
+bool isPalindrome(char* s) {
+    char word[strlen(s) + 1];
+    int j = 0;
+
+    for (int i = 0; s[i] != '\0'; i++) {
+        if (isalnum(s[i])) {
+            word[j] = tolower(s[i]);
+            j++;
+        }
+    }
+
+    word[j] = '\0';
+
+    for (int i = 0; i < j / 2; i++) {
+        if (word[i] != word[j - 1 - i]) {
+            return false;
+        }
+    }
+
+    return true;
+}
+
 
